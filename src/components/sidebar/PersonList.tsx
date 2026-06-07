@@ -38,7 +38,7 @@ export default function PersonList() {
           return (
             <div
               key={vItem.key}
-              className={`absolute left-0 top-0 flex w-full cursor-pointer items-center truncate px-3 text-sm ${
+              className={`absolute left-0 top-0 flex w-full cursor-pointer items-center gap-2 truncate px-3 text-sm ${
                 isSelected
                   ? "bg-blue-50 font-medium text-blue-700"
                   : isViewed
@@ -61,6 +61,11 @@ export default function PersonList() {
                 );
               }}
             >
+              <span
+                className={`h-2 w-2 shrink-0 rounded-full ${
+                  isViewed ? "bg-green-500" : "bg-slate-300"
+                }`}
+              />
               <span className="truncate">{id}</span>
             </div>
           );
