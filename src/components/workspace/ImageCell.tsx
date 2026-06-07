@@ -33,7 +33,7 @@ function ImageCellInner({
       <div
         className={`flex h-full w-full flex-col overflow-hidden rounded-md bg-white ${
           selected
-            ? "border-2 border-blue-500"
+            ? "border-2 border-red-500"
             : "border-2 border-slate-200"
         }`}
       >
