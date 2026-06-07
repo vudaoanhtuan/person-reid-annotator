@@ -9,7 +9,7 @@ function isTypingTarget(el: EventTarget | null): boolean {
   return tag === "INPUT" || tag === "TEXTAREA" || el.isContentEditable;
 }
 
-/** Global keyboard shortcuts: Cmd/Ctrl+O, Cmd/Ctrl+B, Space, Delete/Backspace. */
+/** Global keyboard shortcuts: Cmd/Ctrl+O, Cmd/Ctrl+B, Space, Arrow keys, Delete/Backspace. */
 export function useKeyboardShortcuts() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -36,15 +36,16 @@ export function useKeyboardShortcuts() {
       // Only the remaining shortcuts require an open dataset.
       if (!store.root) return;
 
-      // Space → next person; Shift+Space → previous person.
-      if (e.key === " ") {
+      // Space / ArrowRight → next person; Shift+Space / ArrowLeft → previous person.
+      if (e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
         const { personIds, selectedPersonId } = store;
         if (personIds.length === 0) return;
+        const backward = e.key === "ArrowLeft" || (e.key === " " && e.shiftKey);
         const current = selectedPersonId
           ? personIds.indexOf(selectedPersonId)
           : -1;
-        const next = e.shiftKey
+        const next = backward
           ? (current <= 0 ? personIds.length : current) - 1
           : (current + 1) % personIds.length;
         void store.selectPerson(personIds[next]);
