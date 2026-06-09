@@ -9,7 +9,7 @@ function isTypingTarget(el: EventTarget | null): boolean {
   return tag === "INPUT" || tag === "TEXTAREA" || el.isContentEditable;
 }
 
-/** Global keyboard shortcuts: Cmd/Ctrl+O, Cmd/Ctrl+B, Space, Arrow keys, Delete/Backspace. */
+/** Global keyboard shortcuts: Cmd/Ctrl+O, Cmd/Ctrl+B, Cmd/Ctrl +/-/0 (image size), Space, Arrow keys, Delete/Backspace. */
 export function useKeyboardShortcuts() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -31,6 +31,26 @@ export function useKeyboardShortcuts() {
         if (e.altKey) layout.toggleRight();
         else layout.toggleLeft();
         return;
+      }
+
+      // Cmd/Ctrl + =/+ → increase image cell size; -/_ → decrease; 0 → reset.
+      if (e.metaKey || e.ctrlKey) {
+        const layout = useLayoutStore.getState();
+        if (e.key === "=" || e.key === "+") {
+          e.preventDefault();
+          layout.increaseCellSize();
+          return;
+        }
+        if (e.key === "-" || e.key === "_") {
+          e.preventDefault();
+          layout.decreaseCellSize();
+          return;
+        }
+        if (e.key === "0") {
+          e.preventDefault();
+          layout.resetCellSize();
+          return;
+        }
       }
 
       // Only the remaining shortcuts require an open dataset.

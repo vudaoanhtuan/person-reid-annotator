@@ -61,9 +61,27 @@ fn build_and_set_menu(app: &tauri::App) -> tauri::Result<()> {
         .accelerator("CmdOrCtrl+Alt+B")
         .build(handle)?;
 
+    // Image-cell zoom (per-session): grow/shrink the workspace grid cells.
+    let increase_cell_item = MenuItemBuilder::new("Increase Image Size")
+        .id("increase_cell_size")
+        .accelerator("CmdOrCtrl+Equal")
+        .build(handle)?;
+    let decrease_cell_item = MenuItemBuilder::new("Decrease Image Size")
+        .id("decrease_cell_size")
+        .accelerator("CmdOrCtrl+Minus")
+        .build(handle)?;
+    let reset_cell_item = MenuItemBuilder::new("Reset Image Size")
+        .id("reset_cell_size")
+        .accelerator("CmdOrCtrl+0")
+        .build(handle)?;
+
     let view_menu = SubmenuBuilder::new(handle, "View")
         .item(&toggle_left_item)
         .item(&toggle_right_item)
+        .separator()
+        .item(&increase_cell_item)
+        .item(&decrease_cell_item)
+        .item(&reset_cell_item)
         .build()?;
 
     let menu = MenuBuilder::new(handle)
@@ -86,6 +104,15 @@ fn build_and_set_menu(app: &tauri::App) -> tauri::Result<()> {
         }
         "toggle_right_sidebar" => {
             let _ = app.emit("menu://toggle-right", ());
+        }
+        "increase_cell_size" => {
+            let _ = app.emit("menu://increase-cell", ());
+        }
+        "decrease_cell_size" => {
+            let _ = app.emit("menu://decrease-cell", ());
+        }
+        "reset_cell_size" => {
+            let _ = app.emit("menu://reset-cell", ());
         }
         _ => {}
     });

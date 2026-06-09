@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useDatasetStore } from "../../store/useDatasetStore";
+import { cellDims, useLayoutStore } from "../../store/useLayoutStore";
 import { rectFromPoints, rectsIntersect, type Rect } from "../../lib/selection";
 import ImageCell from "./ImageCell";
 
-const CELL_W = 170;
-const CELL_H = 280;
 const GAP = 8;
 const PAD = 10;
 
@@ -25,6 +24,8 @@ export default function ImageGrid() {
   const loadingImages = useDatasetStore((s) => s.loadingImages);
   const clickImage = useDatasetStore((s) => s.clickImage);
   const setSelection = useDatasetStore((s) => s.setSelection);
+  const cellStep = useLayoutStore((s) => s.cellStep);
+  const { w: CELL_W, h: CELL_H } = cellDims(cellStep);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const roRef = useRef<ResizeObserver | null>(null);
@@ -59,6 +60,14 @@ export default function ImageGrid() {
     estimateSize: () => CELL_H + GAP,
     overscan: 4,
   });
+
+  // Cell size changes per session (zoom). estimateSize closes over CELL_H but
+  // cached row measurements won't update on their own — force a remeasure so
+  // row positions and the total height recompute.
+  useEffect(() => {
+    rowVirtualizer.measure();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [CELL_H]);
 
   // Position of an image (by flat index) in content coordinates.
   const cellLeft = (index: number) => PAD + (index % columns) * (CELL_W + GAP);
