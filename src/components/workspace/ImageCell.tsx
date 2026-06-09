@@ -44,7 +44,7 @@ function ImageCellInner({
             loading="lazy"
             decoding="async"
             draggable={false}
-            className="max-h-full max-w-full object-contain"
+            className="h-full w-full object-contain"
           />
         </div>
       </div>

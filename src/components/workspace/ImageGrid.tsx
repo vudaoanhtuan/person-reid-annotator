@@ -4,10 +4,10 @@ import { useDatasetStore } from "../../store/useDatasetStore";
 import { rectFromPoints, rectsIntersect, type Rect } from "../../lib/selection";
 import ImageCell from "./ImageCell";
 
-const CELL_W = 150;
-const CELL_H = 170;
-const GAP = 10;
-const PAD = 12;
+const CELL_W = 170;
+const CELL_H = 280;
+const GAP = 8;
+const PAD = 10;
 
 interface DragState {
   startX: number;
