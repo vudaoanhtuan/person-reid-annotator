@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { useDatasetStore } from "../../store/useDatasetStore";
-import { useLayoutStore } from "../../store/useLayoutStore";
 import ContextMenu from "../ui/ContextMenu";
 
 const CELL_W = 96;
@@ -20,7 +19,6 @@ export default function TrashPanel() {
   const selectedTrashName = useDatasetStore((s) => s.selectedTrashName);
   const selectTrash = useDatasetStore((s) => s.selectTrash);
   const undeleteTrash = useDatasetStore((s) => s.undeleteTrash);
-  const showRight = useLayoutStore((s) => s.showRight);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const roRef = useRef<ResizeObserver | null>(null);
@@ -30,14 +28,6 @@ export default function TrashPanel() {
     y: number;
     name: string;
   } | null>(null);
-
-  // Auto-expand the right sidebar when something new is trashed (but not on
-  // mount, so a deliberately-collapsed panel stays collapsed across restarts).
-  const prevLen = useRef(trashImages.length);
-  useEffect(() => {
-    if (trashImages.length > prevLen.current) showRight();
-    prevLen.current = trashImages.length;
-  }, [trashImages.length, showRight]);
 
   const setScrollEl = useCallback((el: HTMLDivElement | null) => {
     scrollRef.current = el;
