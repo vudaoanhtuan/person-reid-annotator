@@ -22,8 +22,8 @@ export default function RightSidebar({
       panelRef={setRightPanel}
       collapsible
       collapsedSize={0}
-      defaultSize="220px"
-      minSize="160px"
+      defaultSize="110px"
+      minSize="110px"
       maxSize="480px"
     >
       <div className="flex h-full flex-col bg-white">
